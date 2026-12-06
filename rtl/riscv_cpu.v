@@ -31,6 +31,10 @@ module riscv_cpu (
     //EU ESTOU ERRANDO
     //TENHO QUE COLOCAR OS NEGÓCIOS AQUI.
 
+    //tenho que separar a entrada do segundo registrador no multiplicador com um multiplexador.
+
+    wire seletorMult; //adição da saída do control.
+
     wire [31:0] result;
     wire [31:0] load_data;
     wire [31:0] pcP4;
@@ -99,7 +103,8 @@ module riscv_cpu (
         .jalr(jalr),
         .is_ecall(is_ecall),
         .is_ebreak(is_ebreak),
-        .illegal(controlIllegal)
+        .illegal(controlIllegal),
+        .seletorMult(seletorMult) //mesmo nome.
     );
 
 
@@ -174,6 +179,30 @@ module riscv_cpu (
         .b(b),
         .alu_op(alu_op),     // ALU_ADD, ALU_SUB, ... (riscv_defs.vh)
         .result(result)
+    );
+
+    //vou por abaixo apenas para parecer que estão lado a lado.
+
+    wire [31:0] saidaMultiDiv; //salva a saída do multiplicador.
+
+    reg [31:0] entradaB;
+
+    always @(*) begin
+        case (bsel)
+            `BSEL_RS2: entradaB = rd2;
+            `BSEL_IMM: entradaB = valorextendido;
+            default: entradaB = 32'd0;
+        endcase
+    end
+
+
+    multDiv u_multDiv(
+
+        .rd1(rd1), //sempre recebe rd1
+        .rd2(entradaB),
+        .funct3(instr[14:12]), // recebe ele separado da instrução.
+
+        .resultado(saidaMultiDiv)
     );
 
 
