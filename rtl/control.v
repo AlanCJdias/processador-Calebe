@@ -24,7 +24,9 @@ module control (
     output reg         jalr,
     output reg         is_ecall,
     output reg         is_ebreak,
-    output reg         illegal
+    output reg         illegal,
+
+    output reg seletorMult //esse sinal será o responsável por fazer com que o módulo de multiplicação seja selecionado.
 
     //se eu quiser de fato implemetar a muitiplicação e divisão, eu terei que alterar aqui, coisa que o professor não permite.
     //eu poderia colocar o módulo na alu, mas isso deixaria ela muito grande e não é recomendado de fazer isso. 
@@ -46,6 +48,7 @@ module control (
     always @(*) begin
         
         reg_write = 1'b0; 
+        seletorMult = 1'b0; //inicialmente é 0.
         asel = `ASEL_RS1; 
         bsel = `BSEL_RS2; 
         alu_op = `ALU_ADD;
@@ -70,42 +73,51 @@ module control (
                 reg_write = 1'b1;
                 asel      = `ASEL_RS1;
                 bsel      = `BSEL_RS2;
-                wb_sel    = `WB_ALU;
+                wb_sel    = `WB_ALU; //aqui eu vou mudar na frente, é só eu fazer com que a saída da ALU se comporte
+                //conforme o resultado do seletor.
                 illegal   = 1'b0;
 
                 case (funct3)
                     3'b000: begin
                         if      (funct7 == 7'b0000000) alu_op = `ALU_ADD;
                         else if (funct7 == 7'b0100000) alu_op = `ALU_SUB;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;//vai selecionar o multiplicador.
                         else                           illegal = 1'b1;
                     end
                     3'b001: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_SLL;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
                         else                      illegal = 1'b1;
                     end
                     3'b010: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_SLT;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
                         else                      illegal = 1'b1;
                     end
                     3'b011: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_SLTU;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
                         else                      illegal = 1'b1;
                     end
                     3'b100: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_XOR;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
                         else                      illegal = 1'b1;
                     end
                     3'b101: begin
                         if      (funct7 == 7'b0000000) alu_op = `ALU_SRL;
                         else if (funct7 == 7'b0100000) alu_op = `ALU_SRA;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
                         else                           illegal = 1'b1;
                     end
                     3'b110: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_OR;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
                         else                      illegal = 1'b1;
                     end
                     3'b111: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_AND;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
                         else                      illegal = 1'b1;
                     end
                 endcase
@@ -252,12 +264,29 @@ module control (
                 if (funct3 == 3'b000) illegal = 1'b0;
             end
 
+            7'b0001011: begin 
+                //aqui ficará a minha instrução, a MULA.
+                //é um opcode customizável.
+
+                reg_write = 1'b1;
+                asel      = `ASEL_RS1;
+                bsel      = `BSEL_IMM;
+                imm_sel   = `IMM_I; //vai usar a forma de estender normal.
+                wb_sel    = `WB_ALU; //como disse, vou tratar o resultado do multiplexador como uma saída da ALU.
+                illegal   = 1'b0;
+                seletorMult = 1'b1; //todos devem usar a módulo de multiplicação.
+
+                //é só fazer isso, como a entrada já vai do imediato, nãi preciso fazer mais nada.
+                
+            end
+
             default: illegal = 1'b1;   // opcode desconhecido
         endcase
 
         //se for ilegal, nada acontece.
 
         if (illegal) begin
+            seletorMult = 1'b0;
             reg_write = 1'b0; 
             asel = `ASEL_RS1; 
             bsel = `BSEL_RS2; 
