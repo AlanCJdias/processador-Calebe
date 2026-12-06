@@ -35,6 +35,7 @@ module riscv_cpu (
 
     wire seletorMult; //adição da saída do control.
 
+    wire [31:0] resultALU;
     wire [31:0] result;
     wire [31:0] load_data;
     wire [31:0] pcP4;
@@ -178,7 +179,7 @@ module riscv_cpu (
         .a(a),
         .b(b),
         .alu_op(alu_op),     // ALU_ADD, ALU_SUB, ... (riscv_defs.vh)
-        .result(result)
+        .result(resultALU)
     );
 
     //vou por abaixo apenas para parecer que estão lado a lado.
@@ -203,8 +204,9 @@ module riscv_cpu (
         .funct3(instr[14:12]), // recebe ele separado da instrução.
 
         .resultado(saidaMultiDiv)
-    );
+    ); //apenas está faltando o seletor do resultado.
 
+    assign result = seletorMult ? saidaMultiDiv : resultALU;
 
     wire take;
 
