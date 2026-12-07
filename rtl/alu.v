@@ -5,6 +5,7 @@
 //  Interface OBRIGATÓRIA: não altere o nome do módulo nem as portas.
 // ============================================================================
 `default_nettype none
+`timescale 1ns/1ps
 `include "riscv_defs.vh"
 module alu (
     input  wire [31:0] a,

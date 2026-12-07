@@ -6,6 +6,7 @@
 // ============================================================================
 `default_nettype none
 `include "riscv_defs.vh"
+`timescale 1ns/1ps
 module lsu (
     input  wire [31:0] addr,       // nome OBRIGATÓRIO (lido pelo testbench do topo)
     input  wire [31:0] store_data,

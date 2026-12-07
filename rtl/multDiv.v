@@ -11,6 +11,8 @@
 //como já tinah feito, vou apenas deixar aqui, e adicionar nas coisa.
 //eu tenho que adicionar um sinal no control que vai servir para 
 
+`timescale 1ns/1ps
+
 module multDiv(
 
     //entradas:

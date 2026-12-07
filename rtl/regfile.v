@@ -7,6 +7,7 @@
 
 `default_nettype none
 `include "riscv_defs.vh"
+`timescale 1ns/1ps
 module regfile (
     input  wire        clk,
     input  wire        rst,        // síncrono, ativo em 1

@@ -6,8 +6,6 @@
 `ifndef RISCV_DEFS_VH
 `define RISCV_DEFS_VH
 
-`timescale 1ns/1ps
-
 // ---- opcodes (instr[6:0]) ---------------------------------------------------
 `define OP_R       7'b0110011
 `define OP_IMM     7'b0010011

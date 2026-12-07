@@ -6,6 +6,7 @@
 // ============================================================================
 `default_nettype none
 `include "riscv_defs.vh"
+`timescale 1ns/1ps
 module immgen (
     input  wire [31:0] instr,
     input  wire [2:0]  imm_sel,    // IMM_I, IMM_S, IMM_B, IMM_U, IMM_J

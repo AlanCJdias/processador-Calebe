@@ -7,6 +7,7 @@
 
 `default_nettype none
 `include "riscv_defs.vh"
+`timescale 1ns/1ps
 
 module control (
 
@@ -271,13 +272,17 @@ module control (
                 reg_write = 1'b1;
                 asel      = `ASEL_RS1;
                 bsel      = `BSEL_IMM;
-                imm_sel   = `IMM_I; //vai usar a forma de estender normal.
-                wb_sel    = `WB_ALU; //como disse, vou tratar o resultado do multiplexador como uma saída da ALU.
+                imm_sel   = `IMM_I; 
+                //vai usar a forma de estender normal.
+                wb_sel    = `WB_ALU; 
+                //ele vai escolher o resultado.
+                //a parte do resultado eu irei tratar no riscv_cpu.v.
                 illegal   = 1'b0;
-                seletorMult = 1'b1; //todos devem usar a módulo de multiplicação.
+                seletorMult = 1'b1; 
+                //todos devem usar a módulo de multiplicação.
 
-                //é só fazer isso, como a entrada já vai do imediato, nãi preciso fazer mais nada.
-                
+                //é só fazer isso, como a entrada já vai do imediato
+                //passo o funct3 normal para o módulo de multiplicação.
             end
 
             default: illegal = 1'b1;   // opcode desconhecido

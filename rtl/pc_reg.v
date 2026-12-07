@@ -6,6 +6,7 @@
 // ============================================================================
 `default_nettype none
 `include "riscv_defs.vh"
+`timescale 1ns/1ps
 module pc_reg (
     input  wire        clk,
     input  wire        rst,
