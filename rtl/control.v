@@ -87,38 +87,38 @@ module control (
                     end
                     3'b001: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_SLL;
-                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1; //vai selecionar o multiplicador.
                         else                      illegal = 1'b1;
                     end
                     3'b010: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_SLT;
-                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1; //vai selecionar o multiplicador.
                         else                      illegal = 1'b1;
                     end
                     3'b011: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_SLTU;
-                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1; //vai selecionar o multiplicador.
                         else                      illegal = 1'b1;
                     end
                     3'b100: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_XOR;
-                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1; //vai selecionar o multiplicador.
                         else                      illegal = 1'b1;
                     end
                     3'b101: begin
                         if      (funct7 == 7'b0000000) alu_op = `ALU_SRL;
                         else if (funct7 == 7'b0100000) alu_op = `ALU_SRA;
-                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1; //vai selecionar o multiplicador.
                         else                           illegal = 1'b1;
                     end
                     3'b110: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_OR;
-                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1; //vai selecionar o multiplicador.
                         else                      illegal = 1'b1;
                     end
                     3'b111: begin
                         if (funct7 == 7'b0000000) alu_op = `ALU_AND;
-                        else if (funct7 == 7'b0000001) seletorMult = 1'b1;
+                        else if (funct7 == 7'b0000001) seletorMult = 1'b1; //vai selecionar o multiplicador.
                         else                      illegal = 1'b1;
                     end
                 endcase
